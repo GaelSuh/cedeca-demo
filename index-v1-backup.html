@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEDECAM — Safe Bottled Gas, Everywhere in Cameroon</title>
+<meta name="description" content="SEDECAM fills and distributes bottled LPG gas across Cameroon. Depots in Douala, Yaoundé and Limbe. Safe yellow steel cylinders with the Compact 21 mm centre valve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1b3a6b;
+    --blue-dark:#122a50;
+    --yellow:#f5c200;
+    --yellow-dark:#d9ab00;
+    --green:#7ab51d;
+    --ink:#1c2434;
+    --muted:#5b6678;
+    --bg:#f7f9fc;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(18,42,80,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  img{max-width:100%}
+  a{color:var(--blue)}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e7ecf3}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;letter-spacing:.5px;text-decoration:none}
+  .logo .flame{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,var(--yellow),var(--green),var(--blue));display:inline-block}
+  .logo span b{color:var(--blue)}
+  .logo span i{color:#9fb3d1;font-style:normal}
+  nav.menu{display:flex;gap:26px;align-items:center}
+  nav.menu a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+  nav.menu a:hover{color:var(--blue)}
+  .lang-switch{display:flex;border:1.5px solid var(--blue);border-radius:999px;overflow:hidden;font-size:.8rem;font-weight:700;cursor:pointer}
+  .lang-switch button{border:0;background:transparent;padding:5px 12px;cursor:pointer;font-weight:700;color:var(--blue)}
+  .lang-switch button.active{background:var(--blue);color:#fff}
+  .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--blue)}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 70%);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(245,194,0,.25),transparent 70%)}
+  .hero .container{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;position:relative;z-index:1}
+  .eyebrow{display:inline-block;background:rgba(245,194,0,.15);border:1px solid rgba(245,194,0,.5);color:var(--yellow);font-weight:700;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;font-weight:800;margin-bottom:18px}
+  .hero h1 em{color:var(--yellow);font-style:normal}
+  .hero p.lead{font-size:1.1rem;color:#c9d6ea;max-width:520px;margin-bottom:30px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem;transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-yellow{background:var(--yellow);color:var(--blue-dark);box-shadow:0 8px 24px rgba(245,194,0,.35)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.5);color:#fff}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 24px rgba(27,58,107,.three)}
+  .cylinder-art{display:flex;justify-content:center}
+  .cylinder{width:170px;height:300px;background:linear-gradient(160deg,#ffd84d,var(--yellow) 45%,var(--yellow-dark));border-radius:50px 50px 28px 28px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.35), inset -18px 0 35px rgba(0,0,0,.12)}
+  .cylinder::before{content:"";position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:90px;height:42px;background:linear-gradient(160deg,#ffd84d,var(--yellow-dark));border-radius:14px 14px 0 0}
+  .cylinder::after{content:"SEDECAM";position:absolute;top:46%;left:50%;transform:translateX(-50%);font-weight:800;color:var(--blue);letter-spacing:2px;font-size:.95rem}
+  .valve{position:absolute;top:-52px;left:50%;transform:translateX(-50%);width:26px;height:24px;background:#94a3b8;border-radius:6px}
+
+  /* STATS BAND */
+  .stats{margin-top:-55px;position:relative;z-index:2}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .stat{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 20px;text-align:center}
+  .stat .num{font-size:1.6rem;font-weight:800;color:var(--blue)}
+  .stat .lbl{font-size:.85rem;color:var(--muted);margin-top:4px}
+
+  /* SECTIONS */
+  section{padding:80px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 50px}
+  .sec-head .tag{color:var(--yellow-dark);font-weight:800;letter-spacing:2px;font-size:.78rem;text-transform:uppercase}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin:10px 0 12px;color:var(--blue-dark)}
+  .sec-head p{color:var(--muted)}
+
+  /* SAFETY CARDS */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 26px}
+  .card .icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px;background:linear-gradient(135deg,#fff3c2,#ffe27a)}
+  .card h3{font-size:1.08rem;margin-bottom:8px;color:var(--blue-dark)}
+  .card p{font-size:.93rem;color:var(--muted)}
+
+  /* DEPOTS */
+  .depots{background:var(--white)}
+  .depot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .depot{border:1.5px solid #e7ecf3;border-radius:var(--radius);padding:28px 24px;transition:border-color .2s, box-shadow .2s;background:var(--bg)}
+  .depot:hover{border-color:var(--yellow);box-shadow:var(--shadow)}
+  .depot .city{font-weight:800;font-size:1.15rem;color:var(--blue-dark)}
+  .depot .area{color:var(--muted);font-size:.9rem;margin:4px 0 16px}
+  .depot a.tel{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:10px 18px;border-radius:999px}
+  .depot a.tel:hover{background:var(--blue-dark)}
+  .depot .pin{font-size:1.3rem}
+
+  /* DISTRIBUTOR CTA */
+  .distrib{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%);color:#fff;border-radius:22px;padding:60px 50px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+  .distrib::after{content:"";position:absolute;left:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(122,181,29,.3),transparent 70%)}
+  .distrib h2{font-size:clamp(1.4rem,2.8vw,2rem);font-weight:800;margin-bottom:12px}
+  .distrib p{color:#c9d6ea;max-width:480px}
+  .distrib .actions{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+
+  /* CONTACT */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .contact form{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
+  .contact label{font-size:.85rem;font-weight:600;display:block;margin:14px 0 6px}
+  .contact input,.contact textarea,.contact select{width:100%;padding:12px 14px;border:1.5px solid #dbe3ee;border-radius:10px;font-family:inherit;font-size:.95rem;background:var(--bg)}
+  .contact input:focus,.contact textarea:focus{outline:none;border-color:var(--blue)}
+  .contact button{margin-top:20px;width:100%;border:0;cursor:pointer}
+  .info-block{display:flex;flex-direction:column;gap:18px}
+  .info-item{display:flex;gap:14px;align-items:flex-start;background:var(--white);padding:18px 20px;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .info-item .ic{font-size:1.4rem}
+  .info-item b{display:block;font-size:.95rem;color:var(--blue-dark)}
+  .info-item span{font-size:.9rem;color:var(--muted)}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(37,211,102,.45);text-decoration:none;font-size:1.7rem;transition:transform .15s}
+  .wa-float:hover{transform:scale(1.08)}
+
+  /* FOOTER */
+  footer{background:var(--blue-dark);color:#9fb3d1;padding:50px 0 30px;margin-top:40px}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:34px}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:14px;letter-spacing:.5px}
+  footer a{color:#9fb3d1;text-decoration:none;display:block;margin-bottom:8px;font-size:.9rem}
+  footer a:hover{color:var(--yellow)}
+  footer .base{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:.82rem;text-align:center}
+
+  @media (max-width:860px){
+    nav.menu{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:18px;border-bottom:1px solid #e7ecf3}
+    nav.menu.open{display:flex}
+    .burger{display:block}
+    .hero .container{grid-template-columns:1fr}
+    .cylinder-art{display:none}
+    .stats .grid{grid-template-columns:repeat(2,1fr)}
+    .cards,.depot-grid{grid-template-columns:1fr}
+    .distrib{grid-template-columns:1fr;padding:40px 28px}
+    .contact .wrap{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#"><span class="flame"></span><span><b>SEDE</b><i>CAM</i></span></a>
+    <nav class="menu" id="menu">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#safety" data-i18n="nav_safety">Safety</a>
+      <a href="#depots" data-i18n="nav_depots">Depots</a>
+      <a href="#distributor" data-i18n="nav_distrib">Become a Distributor</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <span class="lang-switch">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-fr" onclick="setLang('fr')">FR</button>
+      </span>
+    </nav>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero" style="padding-top:90px">
+  <div class="container">
+    <div>
+      <span class="eyebrow" data-i18n="hero_eyebrow">Energy for every Cameroonian home</span>
+      <h1 data-i18n="hero_title">Safe bottled gas, <em>delivered across Cameroon</em></h1>
+      <p class="lead" data-i18n="hero_lead">SEDECAM fills and distributes LPG in yellow steel cylinders with the Compact 21&nbsp;mm centre valve — the safest, easiest gas bottle for your family and your business.</p>
+      <div class="cta-row">
+        <a class="btn btn-yellow" href="#depots" data-i18n="hero_cta1">📍 Find a depot near you</a>
+        <a class="btn btn-ghost" href="#distributor" data-i18n="hero_cta2">Become a distributor</a>
+      </div>
+    </div>
+    <div class="cylinder-art">
+      <div class="cylinder"><span class="valve"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container grid">
+    <div class="stat"><div class="num">3</div><div class="lbl" data-i18n="stat1">Regional depots</div></div>
+    <div class="stat"><div class="num">21&nbsp;mm</div><div class="lbl" data-i18n="stat2">Compact centre valve</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl" data-i18n="stat3">Steel safety cylinders</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl" data-i18n="stat4">Regions served</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag" data-i18n="about_tag">Who we are</div>
+      <h2 data-i18n="about_title">Serving Cameroon and its people</h2>
+      <p data-i18n="about_text">SEDECAM — Société d'entreposage et distribution énergétique du Cameroun — fills gas and distributes bottled LPG to depots, distributors and households all over Cameroon, backed by Kosan Crisplant Cameroon S.A.</p>
+    </div>
+  </div>
+</section>
+
+<section id="safety" style="padding-top:0">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag" data-i18n="safety_tag">Why families choose us</div>
+      <h2 data-i18n="safety_title">Built around your safety</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3 data-i18n="card1_t">Compact 21 mm centre valve</h3>
+        <p data-i18n="card1_p">A modern self-closing valve system that prevents leaks and makes connecting your regulator simple and secure — no tools needed.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🟡</div>
+        <h3 data-i18n="card2_t">Yellow steel cylinders</h3>
+        <p data-i18n="card2_p">Robust steel bottles with a tall protective shroud guarding the valve. Easy to recognise, easy to carry, built to last.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3 data-i18n="card3_t">Professionally filled</h3>
+        <p data-i18n="card3_p">Every cylinder is filled and checked at our certified plants, so you always get the correct weight and a safe, leak-tested bottle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depots" class="depots">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag" data-i18n="depots_tag">Find us</div>
+      <h2 data-i18n="depots_title">Our depots</h2>
+      <p data-i18n="depots_text">Call ahead or come by — our teams are ready to serve you.</p>
+    </div>
+    <div class="depot-grid">
+      <div class="depot">
+        <div class="pin">📍</div>
+        <div class="city">Douala</div>
+        <div class="area">Akwa Nord</div>
+        <a class="tel" href="tel:+23775297518">📞 +237 7529 7518</a>
+      </div>
+      <div class="depot">
+        <div class="pin">📍</div>
+        <div class="city">Yaoundé</div>
+        <div class="area" data-i18n="depot_yde">Nsam, opposite SOFAVIN</div>
+        <a class="tel" href="tel:+23775030977">📞 +237 7503 0977</a>
+      </div>
+      <div class="depot">
+        <div class="pin">📍</div>
+        <div class="city">Limbe</div>
+        <div class="area">Ngeme – Sonara Road</div>
+        <a class="tel" href="tel:+23733333705">📞 +237 3333 3705</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="distributor">
+  <div class="container">
+    <div class="distrib">
+      <div>
+        <h2 data-i18n="distrib_title">Grow your business with SEDECAM</h2>
+        <p data-i18n="distrib_text">Join our network of distributors across Cameroon. We supply the cylinders, the brand and the support — you bring the ambition. Margins, training and marketing materials included.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-yellow" href="#contact" data-i18n="distrib_cta1">Apply to distribute</a>
+        <a class="btn btn-ghost" href="https://wa.me/237677000000" target="_blank" rel="noopener" data-i18n="distrib_cta2">💬 Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag" data-i18n="contact_tag">Get in touch</div>
+      <h2 data-i18n="contact_title">Contact SEDECAM</h2>
+    </div>
+    <div class="wrap">
+      <form onsubmit="event.preventDefault();alert(document.documentElement.lang==='fr'?'Merci ! Nous vous contacterons sous 24h.':'Thank you! We will contact you within 24 hours.');">
+        <label data-i18n="f_name">Your name</label>
+        <input required placeholder="Jean Mbarga">
+        <label data-i18n="f_phone">Phone / WhatsApp</label>
+        <input required placeholder="+237 6XX XX XX XX">
+        <label data-i18n="f_subject">I am interested in</label>
+        <select>
+          <option data-i18n="f_opt1">Buying gas for my home</option>
+          <option data-i18n="f_opt2">Becoming a distributor</option>
+          <option data-i18n="f_opt3">Supply for my restaurant / business</option>
+          <option data-i18n="f_opt4">Other</option>
+        </select>
+        <label data-i18n="f_msg">Message</label>
+        <textarea rows="4" placeholder="..."></textarea>
+        <button class="btn btn-blue" type="submit" data-i18n="f_send">Send message</button>
+      </form>
+      <div class="info-block">
+        <div class="info-item"><div class="ic">🏢</div><div><b>Kosan Crisplant Cameroon S.A.</b><span data-i18n="i_hq">Head office — Douala, Cameroon</span></div></div>
+        <div class="info-item"><div class="ic">📞</div><div><b>+237 33 33 37 05</b><span data-i18n="i_tel">Monday – Saturday, 8:00 – 18:00</span></div></div>
+        <div class="info-item"><div class="ic">✉️</div><div><b>info@sedecam.com</b><span data-i18n="i_mail">We reply within one business day</span></div></div>
+        <div class="info-item"><div class="ic">💬</div><div><b>WhatsApp Business</b><span data-i18n="i_wa">Order a refill or ask a question instantly</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="wa-float" href="https://wa.me/237677000000" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<footer>
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>SEDECAM™</h4>
+        <p style="font-size:.88rem;max-width:320px" data-i18n="foot_about">Société d'entreposage et distribution énergétique du Cameroun. Safe bottled gas for every home and business in Cameroon.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_links">Quick links</h4>
+        <a href="#depots" data-i18n="nav_depots">Depots</a>
+        <a href="#distributor" data-i18n="nav_distrib">Become a Distributor</a>
+        <a href="#safety" data-i18n="nav_safety">Safety</a>
+      </div>
+      <div>
+        <h4 data-i18n="foot_follow">Follow us</h4>
+        <a href="#" target="_blank">Facebook</a>
+        <a href="#" target="_blank">WhatsApp</a>
+        <a href="#" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="base">© 2026 SEDECAM™ — Kosan Crisplant Cameroon S.A. · Tel. +237 33 33 37 05 · info@sedecam.com</div>
+  </div>
+</footer>
+
+<script>
+const T = {
+  fr: {
+    nav_about:"À propos", nav_safety:"Sécurité", nav_depots:"Dépôts", nav_distrib:"Devenir distributeur", nav_contact:"Contact",
+    hero_eyebrow:"L'énergie pour chaque foyer camerounais",
+    hero_title:"Du gaz en bouteille sûr, <em>partout au Cameroun</em>",
+    hero_lead:"SEDECAM remplit et distribue le GPL dans des bouteilles en acier jaunes équipées de la valve centrale Compact 21 mm — la bouteille la plus sûre et la plus simple pour votre famille et votre commerce.",
+    hero_cta1:"📍 Trouver un dépôt proche", hero_cta2:"Devenir distributeur",
+    stat1:"Dépôts régionaux", stat2:"Valve centrale Compact", stat3:"Bouteilles acier sécurisées", stat4:"Régions desservies",
+    about_tag:"Qui sommes-nous", about_title:"Au service du Cameroun et de sa population",
+    about_text:"SEDECAM — Société d'entreposage et distribution énergétique du Cameroun — remplit et distribue le gaz en bouteille aux dépôts, distributeurs et ménages dans tout le Cameroun, avec l'appui de Kosan Crisplant Cameroon S.A.",
+    safety_tag:"Pourquoi les familles nous choisissent", safety_title:"Conçu autour de votre sécurité",
+    card1_t:"Valve centrale Compact 21 mm", card1_p:"Un système de valve moderne à fermeture automatique qui empêche les fuites et rend le branchement du détendeur simple et sûr — sans outils.",
+    card2_t:"Bouteilles en acier jaunes", card2_p:"Des bouteilles en acier robustes avec une collerette haute protégeant la valve. Faciles à reconnaître, faciles à porter, faites pour durer.",
+    card3_t:"Remplissage professionnel", card3_p:"Chaque bouteille est remplie et contrôlée dans nos centres certifiés : poids exact garanti et bouteille testée contre les fuites.",
+    depots_tag:"Où nous trouver", depots_title:"Nos dépôts", depots_text:"Appelez-nous ou passez nous voir — nos équipes sont prêtes à vous servir.",
+    depot_yde:"Nsam, face SOFAVIN",
+    distrib_title:"Développez votre commerce avec SEDECAM",
+    distrib_text:"Rejoignez notre réseau de distributeurs partout au Cameroun. Nous fournissons les bouteilles, la marque et l'accompagnement — vous apportez l'ambition. Marges, formation et supports marketing inclus.",
+    distrib_cta1:"Devenir distributeur", distrib_cta2:"💬 Discuter sur WhatsApp",
+    contact_tag:"Contactez-nous", contact_title:"Contacter SEDECAM",
+    f_name:"Votre nom", f_phone:"Téléphone / WhatsApp", f_subject:"Je suis intéressé par",
+    f_opt1:"Acheter du gaz pour ma maison", f_opt2:"Devenir distributeur", f_opt3:"Approvisionner mon restaurant / commerce", f_opt4:"Autre",
+    f_msg:"Message", f_send:"Envoyer le message",
+    i_hq:"Siège — Douala, Cameroun", i_tel:"Lundi – Samedi, 8h00 – 18h00", i_mail:"Réponse sous un jour ouvrable", i_wa:"Commandez une recharge ou posez une question instantanément",
+    foot_about:"Société d'entreposage et distribution énergétique du Cameroun. Du gaz en bouteille sûr pour chaque foyer et commerce au Cameroun.",
+    foot_links:"Liens rapides", foot_follow:"Suivez-nous"
+  },
+  en: {
+    nav_about:"About", nav_safety:"Safety", nav_depots:"Depots", nav_distrib:"Become a Distributor", nav_contact:"Contact",
+    hero_eyebrow:"Energy for every Cameroonian home",
+    hero_title:"Safe bottled gas, <em>delivered across Cameroon</em>",
+    hero_lead:"SEDECAM fills and distributes LPG in yellow steel cylinders with the Compact 21 mm centre valve — the safest, easiest gas bottle for your family and your business.",
+    hero_cta1:"📍 Find a depot near you", hero_cta2:"Become a distributor",
+    stat1:"Regional depots", stat2:"Compact centre valve", stat3:"Steel safety cylinders", stat4:"Regions served",
+    about_tag:"Who we are", about_title:"Serving Cameroon and its people",
+    about_text:"SEDECAM — Société d'entreposage et distribution énergétique du Cameroun — fills gas and distributes bottled LPG to depots, distributors and households all over Cameroon, backed by Kosan Crisplant Cameroon S.A.",
+    safety_tag:"Why families choose us", safety_title:"Built around your safety",
+    card1_t:"Compact 21 mm centre valve", card1_p:"A modern self-closing valve system that prevents leaks and makes connecting your regulator simple and secure — no tools needed.",
+    card2_t:"Yellow steel cylinders", card2_p:"Robust steel bottles with a tall protective shroud guarding the valve. Easy to recognise, easy to carry, built to last.",
+    card3_t:"Professionally filled", card3_p:"Every cylinder is filled and checked at our certified plants, so you always get the correct weight and a safe, leak-tested bottle.",
+    depots_tag:"Find us", depots_title:"Our depots", depots_text:"Call ahead or come by — our teams are ready to serve you.",
+    depot_yde:"Nsam, opposite SOFAVIN",
+    distrib_title:"Grow your business with SEDECAM",
+    distrib_text:"Join our network of distributors across Cameroon. We supply the cylinders, the brand and the support — you bring the ambition. Margins, training and marketing materials included.",
+    distrib_cta1:"Apply to distribute", distrib_cta2:"💬 Chat on WhatsApp",
+    contact_tag:"Get in touch", contact_title:"Contact SEDECAM",
+    f_name:"Your name", f_phone:"Phone / WhatsApp", f_subject:"I am interested in",
+    f_opt1:"Buying gas for my home", f_opt2:"Becoming a distributor", f_opt3:"Supply for my restaurant / business", f_opt4:"Other",
+    f_msg:"Message", f_send:"Send message",
+    i_hq:"Head office — Douala, Cameroon", i_tel:"Monday – Saturday, 8:00 – 18:00", i_mail:"We reply within one business day", i_wa:"Order a refill or ask a question instantly",
+    foot_about:"Société d'entreposage et distribution énergétique du Cameroun. Safe bottled gas for every home and business in Cameroon.",
+    foot_links:"Quick links", foot_follow:"Follow us"
+  }
+};
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-fr').classList.toggle('active', lang==='fr');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(T[lang][key]) el.innerHTML = T[lang][key];
+  });
+}
+</script>
+</body>
+</html>
